@@ -22,6 +22,7 @@ MONTHS = {m: i for i, m in enumerate(["january", "february", "march", "april", "
                                       "september", "october", "november", "december"], start=1)}
 DATE_RE = re.compile(r"\b(January|February|March|April|May|June|July|August|September|October|November|December)"
                      r"\s+(\d{1,2}),\s+(\d{4})\b", re.I)
+DMY_RE = re.compile(r"\b(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December),?\s+(\d{4})\b", re.I)
 ISO_RE = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
 PCT_RE = re.compile(r"(\d{1,3}(?:,\d{3})*(?:\.\d+)?)\s*%")
 NUM_RE = re.compile(r"(?<![\w.])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?![\w%])")
@@ -42,7 +43,7 @@ UNSUPPORTED_PATTERNS = {
 }
 
 OP_PHRASES = [
-    (r"greater than or equal to|equal to or greater than|at or above|equal to or above", ">="),
+    (r"greater than or equal to|equal to or greater than|at or above|equal to or above|at least equal to|not less than|no less than", ">="),
     (r"less than or equal to|equal to or less than|at or below|equal to or below", "<="),
     (r"greater than|above", ">"),
     (r"less than|below", "<"),
@@ -58,6 +59,9 @@ def parse_date(s: str) -> str | None:
     m = DATE_RE.search(s or "")
     if m:
         return f"{int(m.group(3)):04d}-{MONTHS[m.group(1).lower()]:02d}-{int(m.group(2)):02d}"
+    m = DMY_RE.search(s or "")
+    if m:
+        return f"{int(m.group(3)):04d}-{MONTHS[m.group(2).lower()]:02d}-{int(m.group(1)):02d}"
     m = ISO_RE.search(s or "")
     return m.group(0) if m else None
 
@@ -72,8 +76,13 @@ def parse_num(s: str) -> float | None:
     return float(m.group(1).replace(",", "")) if m else None
 
 
-def op_near(text: str, term: str) -> str | None:
+def op_near(text: str, term: str, allowed: tuple[str, ...] | None = None) -> str | None:
+    """First comparison phrase directly governing `term`. `allowed` restricts the operators that
+    count: a payment condition (coupon, call) must be >= or >; a "less than" clause there describes
+    the NON-payment branch and must never be taken as the payment condition."""
     for phrase, op in OP_PHRASES:
+        if allowed and op not in allowed:
+            continue
         if re.search(rf"(?:{phrase})\s+(?:(?:its|the|their|each|respective)\s+)*{re.escape(term)}", text, re.I):
             return op
     return None
@@ -469,7 +478,7 @@ def _coupon(rec, v: View, obs, flag):
     term = next((lab for _, lab, _ in v.kv("coupon_barrier")), "Coupon Barrier")
     op, oev = None, None
     for l, _, val in pay_hits:
-        op = op_near(val, term)
+        op = op_near(val, term, allowed=(">=", ">"))
         if op:
             oev = l
             break
@@ -513,7 +522,7 @@ def _call(rec, v: View, obs, flag):
     term = next((lab for _, lab, _ in v.kv("call_trigger")), "Call Value")
     op = None
     for l, _, val in v.kv("call_terms"):
-        op = op_near(val, term)
+        op = op_near(val, term, allowed=(">=", ">"))
         if op:
             break
     if not op:
