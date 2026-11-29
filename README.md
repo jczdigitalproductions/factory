@@ -18,7 +18,8 @@ python -m eln_foundry demo --out out/demo           # reviewed + negative fixtur
 python -m eln_foundry analyze fixtures/reviewed/B-AC-001.html --id 48812KCD2 --out out/one
 python -m eln_foundry batch fixtures/manifest.csv --out out/batch
 streamlit run app.py                                # review interface
-python -m pytest -q                                 # 50 tests
+python -m pytest -q                                 # 57 tests
+python scripts/benchmark.py --repo . --out out/bench.json   # benchmark (docs/benchmark)
 python scripts/verify.py                            # dev metrics (held-back note excluded)
 python scripts/verify.py --holdout --md out/verify.md   # final verification only
 ```

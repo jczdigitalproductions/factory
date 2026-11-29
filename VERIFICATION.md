@@ -1,6 +1,6 @@
 # ELN Foundry — verification report
 
-**Accepted revision:** `dbbc585081af47652cbe54115fae2b8f3350ed7a` (parser 0.1.1)
+**Accepted revision:** `acef73f32ee33fc8f5169988892ab80ecb7de54a` (parser 0.1.2). The numbers below were measured at `dbbc585` (0.1.1). For 0.1.2 and the three-way benchmark see `docs/benchmark/BENCHMARK.md` and `docs/factory-run/05-benchmark-fix-acef73f.md`.
 **Verified from:** a fresh clone and a fresh virtualenv built only from `requirements-dev.txt` (Linux, Python 3.13)
 **Run records:** `docs/factory-run/01…04` (verification → fix → re-verification → release decision)
 
