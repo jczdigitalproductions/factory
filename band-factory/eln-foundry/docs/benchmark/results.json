@@ -1,0 +1,1106 @@
+{
+ "f7027fd": {
+  "parser_version": "0.1.0",
+  "suites": {
+   "notes": [
+    {
+     "case": "reviewed/A-BUF-001.pdf",
+     "fields": 18,
+     "correct": 18,
+     "eligible": true,
+     "evidence": 12,
+     "extracted": 12
+    },
+    {
+     "case": "reviewed/A-CC-001.html",
+     "fields": 21,
+     "correct": 21,
+     "eligible": true,
+     "evidence": 14,
+     "extracted": 14
+    },
+    {
+     "case": "reviewed/B-AC-001.html",
+     "fields": 24,
+     "correct": 24,
+     "eligible": true,
+     "evidence": 16,
+     "extracted": 16
+    },
+    {
+     "case": "holdout/B-AC-002.html",
+     "fields": 22,
+     "correct": 22,
+     "eligible": true,
+     "evidence": 16,
+     "extracted": 16
+    }
+   ],
+   "routing": [
+    {
+     "case": "negative/A-CC-001-PRELIM.html",
+     "ok": true
+    },
+    {
+     "case": "reviewed/A-CC-001.html",
+     "ok": true
+    },
+    {
+     "case": "negative/B-AC-NOPAYOFF.html",
+     "ok": true
+    },
+    {
+     "case": "negative/A-CC-001-CORRECTED.html",
+     "ok": true
+    },
+    {
+     "case": "negative/A-CC-MEMORY.html",
+     "ok": true
+    },
+    {
+     "case": "negative/SCANNED.pdf",
+     "ok": true
+    }
+   ],
+   "seen": [
+    {
+     "case": "P1 final note cites its preliminary",
+     "expect": "export",
+     "ok": false,
+     "outcome": "sent to review",
+     "bad_export": false,
+     "false_review": true,
+     "codes": [
+      "preliminary_document"
+     ],
+     "wrong_fields": []
+    },
+    {
+     "case": "P2 strict 'greater than' coupon",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "P3 annual rate written 'p.a.'",
+     "expect": "export",
+     "ok": false,
+     "outcome": "sent to review",
+     "bad_export": false,
+     "false_review": true,
+     "codes": [
+      "unresolved_field"
+     ],
+     "wrong_fields": []
+    },
+    {
+     "case": "P4 periodic coupon not stated",
+     "expect": "review",
+     "ok": true,
+     "outcome": "sent to review",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [
+      "missing_formula_evidence"
+     ],
+     "wrong_fields": []
+    },
+    {
+     "case": "P5 barrier column contradicts %",
+     "expect": "review",
+     "ok": true,
+     "outcome": "sent to review",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [
+      "document_conflict"
+     ],
+     "wrong_fields": []
+    },
+    {
+     "case": "P6 $ and % periodic coupon disagree",
+     "expect": "review",
+     "ok": false,
+     "outcome": "exported, SHOULD REVIEW",
+     "bad_export": true,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "P7 call 'at or above'",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    }
+   ],
+   "unseen": [
+    {
+     "case": "U1 coupon 'at or above'",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "U2 ISIN given as expected id",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "U3 labels in capitals",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "U4 day-month-year dates",
+     "expect": "export",
+     "ok": false,
+     "outcome": "sent to review",
+     "bad_export": false,
+     "false_review": true,
+     "codes": [
+      "unresolved_field"
+     ],
+     "wrong_fields": []
+    },
+    {
+     "case": "U5 annual rate 'per year'",
+     "expect": "export",
+     "ok": false,
+     "outcome": "sent to review",
+     "bad_export": false,
+     "false_review": true,
+     "codes": [
+      "unresolved_field"
+     ],
+     "wrong_fields": []
+    },
+    {
+     "case": "U6 call trigger contradicts table",
+     "expect": "review",
+     "ok": true,
+     "outcome": "sent to review",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [
+      "document_conflict"
+     ],
+     "wrong_fields": []
+    },
+    {
+     "case": "U7 two CUSIPs in one filing",
+     "expect": "review",
+     "ok": true,
+     "outcome": "sent to review",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [
+      "document_conflict"
+     ],
+     "wrong_fields": []
+    },
+    {
+     "case": "U8 coupon barrier 'at least'",
+     "expect": "export",
+     "ok": false,
+     "outcome": "exported, WRONG",
+     "bad_export": true,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": [
+      "coupon_operator(<!=>=)"
+     ]
+    },
+    {
+     "case": "U9 daily barrier observation",
+     "expect": "review",
+     "ok": true,
+     "outcome": "sent to review",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [
+      "unsupported_term"
+     ],
+     "wrong_fields": []
+    },
+    {
+     "case": "U10 wrong check digit expected",
+     "expect": "review",
+     "ok": true,
+     "outcome": "sent to review",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [
+      "uncertain_identifier"
+     ],
+     "wrong_fields": []
+    }
+   ],
+   "fresh": [
+    {
+     "case": "V1 coupon 'equal to or greater than'",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "V2 loss 'below its Trigger Value'",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "V3 pricing date with weekday",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "V4 currency written 'USD'",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "V5 periodic stated only as % per quarter",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "V6 placeholder left in a 'final' note",
+     "expect": "review",
+     "ok": true,
+     "outcome": "sent to review",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [
+      "preliminary_document",
+      "unresolved_field"
+     ],
+     "wrong_fields": []
+    },
+    {
+     "case": "V7 no autocall column in review dates",
+     "expect": "review",
+     "ok": true,
+     "outcome": "sent to review",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [
+      "missing_formula_evidence"
+     ],
+     "wrong_fields": []
+    },
+    {
+     "case": "V8 barrier written '70%' without decimals",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    }
+   ],
+   "memory": [
+    {
+     "case": "relabelled note, no memory",
+     "ok": false,
+     "outcome": "sent to review"
+    },
+    {
+     "case": "relabelled note, reviewed alias from Cognee",
+     "ok": true,
+     "outcome": "exported, correct"
+    }
+   ]
+  },
+  "runtime_s": 0.284,
+  "summary": {
+   "field_accuracy": "85/85",
+   "evidence_coverage": "58/58",
+   "routing": "6/6",
+   "seen_variants": "4/7",
+   "unseen_variants": "7/10",
+   "fresh_variants": "8/8",
+   "wrong_records_exported": "2/25",
+   "correct_notes_sent_to_review": "4/16",
+   "runtime_s": 0.284
+  }
+ },
+ "dbbc585": {
+  "parser_version": "0.1.1",
+  "suites": {
+   "notes": [
+    {
+     "case": "reviewed/A-BUF-001.pdf",
+     "fields": 18,
+     "correct": 18,
+     "eligible": true,
+     "evidence": 12,
+     "extracted": 12
+    },
+    {
+     "case": "reviewed/A-CC-001.html",
+     "fields": 21,
+     "correct": 21,
+     "eligible": true,
+     "evidence": 14,
+     "extracted": 14
+    },
+    {
+     "case": "reviewed/B-AC-001.html",
+     "fields": 24,
+     "correct": 24,
+     "eligible": true,
+     "evidence": 16,
+     "extracted": 16
+    },
+    {
+     "case": "holdout/B-AC-002.html",
+     "fields": 22,
+     "correct": 22,
+     "eligible": true,
+     "evidence": 16,
+     "extracted": 16
+    }
+   ],
+   "routing": [
+    {
+     "case": "negative/A-CC-001-PRELIM.html",
+     "ok": true
+    },
+    {
+     "case": "reviewed/A-CC-001.html",
+     "ok": true
+    },
+    {
+     "case": "negative/B-AC-NOPAYOFF.html",
+     "ok": true
+    },
+    {
+     "case": "negative/A-CC-001-CORRECTED.html",
+     "ok": true
+    },
+    {
+     "case": "negative/A-CC-MEMORY.html",
+     "ok": true
+    },
+    {
+     "case": "negative/SCANNED.pdf",
+     "ok": true
+    }
+   ],
+   "seen": [
+    {
+     "case": "P1 final note cites its preliminary",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "P2 strict 'greater than' coupon",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "P3 annual rate written 'p.a.'",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "P4 periodic coupon not stated",
+     "expect": "review",
+     "ok": true,
+     "outcome": "sent to review",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [
+      "missing_formula_evidence"
+     ],
+     "wrong_fields": []
+    },
+    {
+     "case": "P5 barrier column contradicts %",
+     "expect": "review",
+     "ok": true,
+     "outcome": "sent to review",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [
+      "document_conflict"
+     ],
+     "wrong_fields": []
+    },
+    {
+     "case": "P6 $ and % periodic coupon disagree",
+     "expect": "review",
+     "ok": true,
+     "outcome": "sent to review",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [
+      "document_conflict"
+     ],
+     "wrong_fields": []
+    },
+    {
+     "case": "P7 call 'at or above'",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    }
+   ],
+   "unseen": [
+    {
+     "case": "U1 coupon 'at or above'",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "U2 ISIN given as expected id",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "U3 labels in capitals",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "U4 day-month-year dates",
+     "expect": "export",
+     "ok": false,
+     "outcome": "sent to review",
+     "bad_export": false,
+     "false_review": true,
+     "codes": [
+      "unresolved_field"
+     ],
+     "wrong_fields": []
+    },
+    {
+     "case": "U5 annual rate 'per year'",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "U6 call trigger contradicts table",
+     "expect": "review",
+     "ok": true,
+     "outcome": "sent to review",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [
+      "document_conflict"
+     ],
+     "wrong_fields": []
+    },
+    {
+     "case": "U7 two CUSIPs in one filing",
+     "expect": "review",
+     "ok": true,
+     "outcome": "sent to review",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [
+      "document_conflict"
+     ],
+     "wrong_fields": []
+    },
+    {
+     "case": "U8 coupon barrier 'at least'",
+     "expect": "export",
+     "ok": false,
+     "outcome": "exported, WRONG",
+     "bad_export": true,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": [
+      "coupon_operator(<!=>=)"
+     ]
+    },
+    {
+     "case": "U9 daily barrier observation",
+     "expect": "review",
+     "ok": true,
+     "outcome": "sent to review",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [
+      "unsupported_term"
+     ],
+     "wrong_fields": []
+    },
+    {
+     "case": "U10 wrong check digit expected",
+     "expect": "review",
+     "ok": true,
+     "outcome": "sent to review",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [
+      "uncertain_identifier"
+     ],
+     "wrong_fields": []
+    }
+   ],
+   "fresh": [
+    {
+     "case": "V1 coupon 'equal to or greater than'",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "V2 loss 'below its Trigger Value'",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "V3 pricing date with weekday",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "V4 currency written 'USD'",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "V5 periodic stated only as % per quarter",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "V6 placeholder left in a 'final' note",
+     "expect": "review",
+     "ok": true,
+     "outcome": "sent to review",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [
+      "preliminary_document",
+      "unresolved_field"
+     ],
+     "wrong_fields": []
+    },
+    {
+     "case": "V7 no autocall column in review dates",
+     "expect": "review",
+     "ok": true,
+     "outcome": "sent to review",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [
+      "missing_formula_evidence"
+     ],
+     "wrong_fields": []
+    },
+    {
+     "case": "V8 barrier written '70%' without decimals",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    }
+   ],
+   "memory": [
+    {
+     "case": "relabelled note, no memory",
+     "ok": false,
+     "outcome": "sent to review"
+    },
+    {
+     "case": "relabelled note, reviewed alias from Cognee",
+     "ok": true,
+     "outcome": "exported, correct"
+    }
+   ]
+  },
+  "runtime_s": 0.284,
+  "summary": {
+   "field_accuracy": "85/85",
+   "evidence_coverage": "58/58",
+   "routing": "6/6",
+   "seen_variants": "7/7",
+   "unseen_variants": "8/10",
+   "fresh_variants": "8/8",
+   "wrong_records_exported": "1/25",
+   "correct_notes_sent_to_review": "1/16",
+   "runtime_s": 0.284
+  }
+ },
+ "acef73f": {
+  "parser_version": "0.1.2",
+  "suites": {
+   "notes": [
+    {
+     "case": "reviewed/A-BUF-001.pdf",
+     "fields": 18,
+     "correct": 18,
+     "eligible": true,
+     "evidence": 12,
+     "extracted": 12
+    },
+    {
+     "case": "reviewed/A-CC-001.html",
+     "fields": 21,
+     "correct": 21,
+     "eligible": true,
+     "evidence": 14,
+     "extracted": 14
+    },
+    {
+     "case": "reviewed/B-AC-001.html",
+     "fields": 24,
+     "correct": 24,
+     "eligible": true,
+     "evidence": 16,
+     "extracted": 16
+    },
+    {
+     "case": "holdout/B-AC-002.html",
+     "fields": 22,
+     "correct": 22,
+     "eligible": true,
+     "evidence": 16,
+     "extracted": 16
+    }
+   ],
+   "routing": [
+    {
+     "case": "negative/A-CC-001-PRELIM.html",
+     "ok": true
+    },
+    {
+     "case": "reviewed/A-CC-001.html",
+     "ok": true
+    },
+    {
+     "case": "negative/B-AC-NOPAYOFF.html",
+     "ok": true
+    },
+    {
+     "case": "negative/A-CC-001-CORRECTED.html",
+     "ok": true
+    },
+    {
+     "case": "negative/A-CC-MEMORY.html",
+     "ok": true
+    },
+    {
+     "case": "negative/SCANNED.pdf",
+     "ok": true
+    }
+   ],
+   "seen": [
+    {
+     "case": "P1 final note cites its preliminary",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "P2 strict 'greater than' coupon",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "P3 annual rate written 'p.a.'",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "P4 periodic coupon not stated",
+     "expect": "review",
+     "ok": true,
+     "outcome": "sent to review",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [
+      "missing_formula_evidence"
+     ],
+     "wrong_fields": []
+    },
+    {
+     "case": "P5 barrier column contradicts %",
+     "expect": "review",
+     "ok": true,
+     "outcome": "sent to review",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [
+      "document_conflict"
+     ],
+     "wrong_fields": []
+    },
+    {
+     "case": "P6 $ and % periodic coupon disagree",
+     "expect": "review",
+     "ok": true,
+     "outcome": "sent to review",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [
+      "document_conflict"
+     ],
+     "wrong_fields": []
+    },
+    {
+     "case": "P7 call 'at or above'",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    }
+   ],
+   "unseen": [
+    {
+     "case": "U1 coupon 'at or above'",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "U2 ISIN given as expected id",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "U3 labels in capitals",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "U4 day-month-year dates",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "U5 annual rate 'per year'",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "U6 call trigger contradicts table",
+     "expect": "review",
+     "ok": true,
+     "outcome": "sent to review",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [
+      "document_conflict"
+     ],
+     "wrong_fields": []
+    },
+    {
+     "case": "U7 two CUSIPs in one filing",
+     "expect": "review",
+     "ok": true,
+     "outcome": "sent to review",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [
+      "document_conflict"
+     ],
+     "wrong_fields": []
+    },
+    {
+     "case": "U8 coupon barrier 'at least'",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "U9 daily barrier observation",
+     "expect": "review",
+     "ok": true,
+     "outcome": "sent to review",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [
+      "unsupported_term"
+     ],
+     "wrong_fields": []
+    },
+    {
+     "case": "U10 wrong check digit expected",
+     "expect": "review",
+     "ok": true,
+     "outcome": "sent to review",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [
+      "uncertain_identifier"
+     ],
+     "wrong_fields": []
+    }
+   ],
+   "fresh": [
+    {
+     "case": "V1 coupon 'equal to or greater than'",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "V2 loss 'below its Trigger Value'",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "V3 pricing date with weekday",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "V4 currency written 'USD'",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "V5 periodic stated only as % per quarter",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    },
+    {
+     "case": "V6 placeholder left in a 'final' note",
+     "expect": "review",
+     "ok": true,
+     "outcome": "sent to review",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [
+      "preliminary_document",
+      "unresolved_field"
+     ],
+     "wrong_fields": []
+    },
+    {
+     "case": "V7 no autocall column in review dates",
+     "expect": "review",
+     "ok": true,
+     "outcome": "sent to review",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [
+      "missing_formula_evidence"
+     ],
+     "wrong_fields": []
+    },
+    {
+     "case": "V8 barrier written '70%' without decimals",
+     "expect": "export",
+     "ok": true,
+     "outcome": "exported, correct",
+     "bad_export": false,
+     "false_review": false,
+     "codes": [],
+     "wrong_fields": []
+    }
+   ],
+   "memory": [
+    {
+     "case": "relabelled note, no memory",
+     "ok": false,
+     "outcome": "sent to review"
+    },
+    {
+     "case": "relabelled note, reviewed alias from Cognee",
+     "ok": true,
+     "outcome": "exported, correct"
+    }
+   ]
+  },
+  "runtime_s": 0.283,
+  "summary": {
+   "field_accuracy": "85/85",
+   "evidence_coverage": "58/58",
+   "routing": "6/6",
+   "seen_variants": "7/7",
+   "unseen_variants": "10/10",
+   "fresh_variants": "8/8",
+   "wrong_records_exported": "0/25",
+   "correct_notes_sent_to_review": "0/16",
+   "runtime_s": 0.283
+  }
+ }
+}

@@ -1,0 +1,123 @@
+{
+  "summary": {
+    "parser_version": "0.1.1",
+    "notes": 4,
+    "held_back_included": true,
+    "field_accuracy": "85/85",
+    "evidence_coverage": "58/58",
+    "incorrect_records_cleared_for_export": "0/4",
+    "review_routing": "6/6",
+    "runtime_seconds_total": 0.1273,
+    "llm_calls_in_extraction": 0,
+    "pass": true
+  },
+  "notes": [
+    {
+      "file": "reviewed/A-BUF-001.pdf",
+      "held_back": false,
+      "eligible": true,
+      "review": [],
+      "fields_compared": 18,
+      "fields_correct": 18,
+      "wrong": [],
+      "extracted": 12,
+      "with_evidence": 12,
+      "seconds": 0.0741
+    },
+    {
+      "file": "reviewed/A-CC-001.html",
+      "held_back": false,
+      "eligible": true,
+      "review": [],
+      "fields_compared": 21,
+      "fields_correct": 21,
+      "wrong": [],
+      "extracted": 14,
+      "with_evidence": 14,
+      "seconds": 0.044
+    },
+    {
+      "file": "reviewed/B-AC-001.html",
+      "held_back": false,
+      "eligible": true,
+      "review": [],
+      "fields_compared": 24,
+      "fields_correct": 24,
+      "wrong": [],
+      "extracted": 16,
+      "with_evidence": 16,
+      "seconds": 0.0057
+    },
+    {
+      "file": "holdout/B-AC-002.html",
+      "held_back": true,
+      "eligible": true,
+      "review": [],
+      "fields_compared": 22,
+      "fields_correct": 22,
+      "wrong": [],
+      "extracted": 16,
+      "with_evidence": 16,
+      "seconds": 0.0035
+    }
+  ],
+  "negative_cases": [
+    {
+      "file": "negative/A-CC-001-PRELIM.html",
+      "expected_code": "preliminary_document",
+      "ok": true,
+      "codes": [
+        "missing_formula_evidence",
+        "preliminary_document",
+        "unresolved_field"
+      ],
+      "sql_inserts": 0
+    },
+    {
+      "file": "reviewed/A-CC-001.html",
+      "expected_code": "identifier_mismatch",
+      "ok": true,
+      "codes": [
+        "identifier_mismatch"
+      ],
+      "sql_inserts": 0
+    },
+    {
+      "file": "negative/B-AC-NOPAYOFF.html",
+      "expected_code": "missing_formula_evidence",
+      "ok": true,
+      "codes": [
+        "missing_formula_evidence",
+        "unresolved_field"
+      ],
+      "sql_inserts": 0
+    },
+    {
+      "file": "negative/A-CC-001-CORRECTED.html",
+      "expected_code": "document_conflict",
+      "ok": true,
+      "codes": [
+        "document_conflict"
+      ],
+      "sql_inserts": 0
+    },
+    {
+      "file": "negative/A-CC-MEMORY.html",
+      "expected_code": "unsupported_term",
+      "ok": true,
+      "codes": [
+        "unsupported_term"
+      ],
+      "sql_inserts": 0
+    },
+    {
+      "file": "negative/SCANNED.pdf",
+      "expected_code": "unreadable_text",
+      "ok": true,
+      "codes": [
+        "unreadable_text"
+      ],
+      "sql_inserts": 0
+    }
+  ]
+}

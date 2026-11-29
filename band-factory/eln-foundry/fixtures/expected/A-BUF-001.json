@@ -1,0 +1,25 @@
+{
+  "identifier": "01458XAC6",
+  "issuer": "Aldermoor Bank N.A.",
+  "currency": "USD",
+  "pricing_date": "2025-06-06",
+  "maturity": "2029-06-11",
+  "structure": "buffered_participation",
+  "coupon_rate_pct": null,
+  "coupon_frequency": null,
+  "periodic_coupon_pct": null,
+  "coupon_barrier_pct": null,
+  "downside_barrier_pct": null,
+  "call_trigger_pct": null,
+  "participation_pct": 150.0,
+  "max_return_pct": 32.0,
+  "buffer_pct": 15.0,
+  "underlyings": [
+    {
+      "ticker": "SX5E",
+      "initial_level": 5430.17
+    }
+  ],
+  "aggregation": "single",
+  "file": "reviewed/A-BUF-001.pdf"
+}
