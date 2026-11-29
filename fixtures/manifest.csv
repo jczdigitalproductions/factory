@@ -1,0 +1,10 @@
+file,expected_identifier,source_url
+reviewed/A-CC-001.html,01458XAB8,
+reviewed/A-BUF-001.pdf,01458XAC6,
+reviewed/B-AC-001.html,48812KCD2,
+negative/A-CC-001-PRELIM.html,01458XAB8,
+reviewed/A-CC-001.html,48812KCD2,
+negative/B-AC-NOPAYOFF.html,48812KCF7,
+negative/A-CC-001-CORRECTED.html,01458XAB8,
+negative/A-CC-MEMORY.html,01458XAD4,
+negative/SCANNED.pdf,01458XAC6,

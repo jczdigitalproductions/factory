@@ -1,0 +1,32 @@
+{
+  "identifier": "48812KCD2",
+  "issuer": "Kestrel Financial Corp.",
+  "currency": "USD",
+  "pricing_date": "2025-04-22",
+  "maturity": "2027-04-26",
+  "structure": "autocallable_contingent_coupon",
+  "coupon_rate_pct": 9.0,
+  "coupon_frequency": 12,
+  "periodic_coupon_pct": 0.75,
+  "coupon_barrier_pct": 65.0,
+  "downside_barrier_pct": 55.0,
+  "call_trigger_pct": 100.0,
+  "n_observations": 24,
+  "n_call_observations": 18,
+  "underlyings": [
+    {
+      "ticker": "NDX",
+      "initial_level": 19412.67
+    },
+    {
+      "ticker": "SPX",
+      "initial_level": 5287.76
+    },
+    {
+      "ticker": "RTY",
+      "initial_level": 1919.83
+    }
+  ],
+  "aggregation": "worst_of",
+  "file": "reviewed/B-AC-001.html"
+}

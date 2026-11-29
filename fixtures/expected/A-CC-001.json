@@ -1,0 +1,27 @@
+{
+  "identifier": "01458XAB8",
+  "issuer": "Aldermoor Bank N.A.",
+  "currency": "USD",
+  "pricing_date": "2025-03-14",
+  "maturity": "2027-03-18",
+  "structure": "contingent_coupon",
+  "coupon_rate_pct": 7.25,
+  "coupon_frequency": 4,
+  "periodic_coupon_pct": 1.8125,
+  "coupon_barrier_pct": 70.0,
+  "downside_barrier_pct": 60.0,
+  "call_trigger_pct": null,
+  "n_observations": 8,
+  "underlyings": [
+    {
+      "ticker": "SPX",
+      "initial_level": 5638.94
+    },
+    {
+      "ticker": "RTY",
+      "initial_level": 2059.24
+    }
+  ],
+  "aggregation": "worst_of",
+  "file": "reviewed/A-CC-001.html"
+}

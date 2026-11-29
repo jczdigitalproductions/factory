@@ -1,0 +1,28 @@
+{
+  "identifier": "48812KCE0",
+  "issuer": "Kestrel Financial Corp.",
+  "currency": "USD",
+  "pricing_date": "2025-07-15",
+  "maturity": "2027-07-19",
+  "structure": "autocallable_contingent_coupon",
+  "coupon_rate_pct": 10.4,
+  "coupon_frequency": 4,
+  "periodic_coupon_pct": 2.6,
+  "coupon_barrier_pct": 70.0,
+  "downside_barrier_pct": 60.0,
+  "call_trigger_pct": 100.0,
+  "n_observations": 8,
+  "n_call_observations": 6,
+  "underlyings": [
+    {
+      "ticker": "NDX",
+      "initial_level": 22884.5
+    },
+    {
+      "ticker": "RTY",
+      "initial_level": 2205.89
+    }
+  ],
+  "aggregation": "worst_of",
+  "file": "holdout/B-AC-002.html"
+}

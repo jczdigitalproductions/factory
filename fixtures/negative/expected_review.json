@@ -1,0 +1,32 @@
+[
+  {
+    "file": "negative/A-CC-001-PRELIM.html",
+    "expected_identifier": "01458XAB8",
+    "expected_code": "preliminary_document"
+  },
+  {
+    "file": "reviewed/A-CC-001.html",
+    "expected_identifier": "48812KCD2",
+    "expected_code": "identifier_mismatch"
+  },
+  {
+    "file": "negative/B-AC-NOPAYOFF.html",
+    "expected_identifier": "48812KCF7",
+    "expected_code": "missing_formula_evidence"
+  },
+  {
+    "file": "negative/A-CC-001-CORRECTED.html",
+    "expected_identifier": "01458XAB8",
+    "expected_code": "document_conflict"
+  },
+  {
+    "file": "negative/A-CC-MEMORY.html",
+    "expected_identifier": "01458XAD4",
+    "expected_code": "unsupported_term"
+  },
+  {
+    "file": "negative/SCANNED.pdf",
+    "expected_identifier": "01458XAC6",
+    "expected_code": "unreadable_text"
+  }
+]
