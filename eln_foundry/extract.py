@@ -27,7 +27,9 @@ PCT_RE = re.compile(r"(\d{1,3}(?:,\d{3})*(?:\.\d+)?)\s*%")
 NUM_RE = re.compile(r"(?<![\w.])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?![\w%])")
 TBD_RE = re.compile(r"\[\s*[●•]\s*\]|\bto be determined\b|\bTBD\b", re.I)
 
-PRELIM_MARKERS = [r"subject to completion", r"preliminary pricing supplement", r"preliminary terms",
+# Preliminary markers are matched per line. "Preliminary pricing supplement" only counts as a title at the start
+# of a line; final 424B2s routinely *refer to* "the preliminary pricing supplement dated ...".
+PRELIM_MARKERS = [r"^\W*subject to completion", r"^\W*(subject to completion\.?\s*)?preliminary (pricing supplement|terms)\b",
                   r"is not complete and may be changed", r"\[\s*[●•]\s*\]", r"to be determined on the (pricing|trade) date"]
 FINAL_MARKERS = [r"pricing supplement (no\.\s*[\d,]+\s*)?(\([^)]*\)\s*)?dated", r"final terms", r"filed pursuant to rule 424\(b\)"]
 
@@ -178,7 +180,7 @@ def extract(doc: Document, expected_identifier: str, *, source_url: str | None =
 # --------------------------------------------------------------------------- steps
 def _status(rec, v: View, flag):
     text = v.doc.full_text
-    prelim = [m for m in PRELIM_MARKERS if re.search(m, text, re.I)]
+    prelim = [m for m in PRELIM_MARKERS if any(re.search(m, l.text, re.I) for l in v.doc.lines)]
     final = [m for m in FINAL_MARKERS if re.search(m, text, re.I)]
     ev = []
     for line in v.doc.lines:
@@ -385,6 +387,7 @@ def _freq(text: str) -> int | None:
     return None
 
 
+ANNUAL_RE = re.compile(r"per annum|\bp\.\s?a\.?(?!\w)|\bper year\b|\bannual(ized|ised)? rate\b|\bannually\b", re.I)
 FRACTION_WORDS = {"one-twelfth": 12, "one-fourth": 4, "one-quarter": 4, "one-half": 2}
 
 
@@ -412,7 +415,7 @@ def _coupon(rec, v: View, obs, flag):
         if re.search(r"\bat least\b|\bminimum of\b", value, re.I) or TBD_RE.search(value):
             rec.fields["coupon_rate_pct"] = Field.unresolved("rate not final", Evidence.of(line))
             break
-        if "per annum" in value.lower() and parse_pct(value) is not None:
+        if ANNUAL_RE.search(value) and parse_pct(value) is not None:
             rate = parse_pct(value)
             rec.fields["coupon_rate_pct"] = Field.ok(rate, Evidence.of(line), note="% per annum")
             break
@@ -430,15 +433,20 @@ def _coupon(rec, v: View, obs, flag):
         else Field.unresolved("coupon frequency not stated")
 
     periodic, basis, pev = None, None, None
+    statements = []  # every periodic-amount statement in the coupon rows, as % of principal
     for l, val in texts:
-        m = re.search(r"(\d+(?:\.\d+)?)%\s*(?:per (?:month|quarter|semi-annual period)|of the principal amount)", val, re.I)
-        if m:
-            periodic, basis, pev = float(m.group(1)), "stated", l
-            break
-        m = re.search(r"\$(\d+(?:\.\d+)?)\s*(?:\(|per \$1,000)", val)
-        if m and "$1,000" in val:
-            periodic, basis, pev = float(m.group(1)) / 10.0, "stated", l
-            break
+        for m in re.finditer(r"(\d+(?:\.\d+)?)%\s*(?:per (?:month|quarter|semi-annual period)|of the principal amount)", val, re.I):
+            statements.append((float(m.group(1)), l))
+        if "$1,000" in val:
+            for m in re.finditer(r"\$(\d+(?:\.\d+)?)(?!,\d)\s*(?:\(|per \$1,000)", val):
+                statements.append((float(m.group(1)) / 10.0, l))
+    if statements:
+        periodic, pev = statements[0]
+        basis = "stated"
+        distinct = sorted({round(x, 6) for x, _ in statements})
+        if len(distinct) > 1:
+            flag("document_conflict", f"periodic coupon stated inconsistently: {distinct} % of principal",
+                 "periodic_coupon_pct", *[Evidence.of(l) for _, l in statements])
     if periodic is None and rate is not None and freq:
         for l, val in texts:
             for w, n in FRACTION_WORDS.items():
