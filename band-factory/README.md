@@ -4,7 +4,7 @@
 |---|---|
 | `factory/` | The reusable factory: 4 generic seat mandates, FACTORY.md, handoff/verification/release/memory templates, Cognee MCP scripts and smoke test, preflight, mandate linter, secret scan, submission assembly |
 | `dispatch/` | Competition runbook, submission README template, and the filled ELN dispatch message |
-| `eln-foundry/` | ELN Foundry, the reuse demonstration. Its own git repo (accepted SHA `dbbc585`), with VERIFICATION.md and factory run records in `docs/factory-run/` |
+| `eln-foundry/` | ELN Foundry, the reuse demonstration. Its own git repo (accepted SHA `acef73f`), with VERIFICATION.md and factory run records in `docs/factory-run/` |
 
 ## Start here
 1. `dispatch/RUNBOOK.md` covers setup, seats, memory, rehearsal, the submitted Dispatch run, and assembly. The official participant guide governs.
@@ -13,7 +13,7 @@
 4. `factory/THIRD-APP.md` explains how to dispatch a third application with the same mandates.
 
 ## What is done here, and what needs your environment
-**Done and tested:** factory configuration and scripts, and ELN Foundry (54 tests, verified from a fresh clone, one real Verifier → Builder → Verifier fix cycle recorded).
+**Done and tested:** factory configuration and scripts, and ELN Foundry (57 tests, verified from a fresh clone, two recorded fix cycles: one from Verifier probes, one from the benchmark; see eln-foundry/docs/benchmark).
 
 **Needs your machine and BAND Desktop** (not possible from this workspace):
 - creating the four seats and the `@handle` round-trip,
